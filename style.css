@@ -102,3 +102,20 @@ main {
   background-color: #f8d7da;
   color: #721c24;
 }
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.controls button {
+  padding: 8px 14px;
+  margin-right: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.controls button.active {
+  background-color: #ff7a18;
+  color: white;
+}

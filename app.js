@@ -66,8 +66,13 @@ const recipes = [
   }
 ];
 
+let currentFilter = 'all';
+let currentSort = 'none';
+
 // Select container
 const recipeContainer = document.querySelector('#recipe-container');
+const filterButtons = document.querySelectorAll('[data-filter]');
+const sortButtons = document.querySelectorAll('[data-sort]');
 
 // Function to create HTML for one recipe card
 const createRecipeCard = (recipe) => {
@@ -83,6 +88,27 @@ const createRecipeCard = (recipe) => {
   `;
 };
 
+const filterByDifficulty = (recipes, level) => {
+  return recipes.filter(recipe => recipe.difficulty === level);
+};
+
+const filterByTime = (recipes, maxTime) => {
+  return recipes.filter(recipe => recipe.time <= maxTime);
+};
+
+const applyFilter = (recipes, filterType) => {
+  switch (filterType) {
+    case 'easy':
+    case 'medium':
+    case 'hard':
+      return filterByDifficulty(recipes, filterType);
+    case 'quick':
+      return filterByTime(recipes, 30);
+    default:
+      return recipes;
+  }
+};
+
 // Function to render all recipes
 const renderRecipes = (recipesToRender) => {
   recipeContainer.innerHTML = recipesToRender.map(createRecipeCard).join('');
@@ -90,3 +116,74 @@ const renderRecipes = (recipesToRender) => {
 
 // Initialize app
 renderRecipes(recipes);
+
+const sortByName = (recipes) => {
+  return [...recipes].sort((a, b) =>
+    a.title.localeCompare(b.title)
+  );
+};
+
+const sortByTime = (recipes) => {
+  return [...recipes].sort((a, b) => a.time - b.time);
+};
+
+const applySort = (recipes, sortType) => {
+  switch (sortType) {
+    case 'name':
+      return sortByName(recipes);
+    case 'time':
+      return sortByTime(recipes);
+    default:
+      return recipes;
+  }
+};
+
+const updateDisplay = () => {
+  let recipesToDisplay = recipes;
+
+  recipesToDisplay = applyFilter(recipesToDisplay, currentFilter);
+  recipesToDisplay = applySort(recipesToDisplay, currentSort);
+
+  renderRecipes(recipesToDisplay); // ✅ FIXED: now updates the DOM
+};
+
+const updateActiveButtons = () => {
+  filterButtons.forEach(btn => {
+    btn.classList.toggle(
+      'active',
+      btn.dataset.filter === currentFilter
+    );
+  });
+
+  sortButtons.forEach(btn => {
+    btn.classList.toggle(
+      'active',
+      btn.dataset.sort === currentSort
+    );
+  });
+};
+
+const handleFilterClick = (e) => {
+  currentFilter = e.target.dataset.filter;
+  updateActiveButtons();
+  updateDisplay();
+};
+
+const handleSortClick = (e) => {
+  currentSort = e.target.dataset.sort;
+  updateActiveButtons();
+  updateDisplay();
+};
+
+const setupEventListeners = () => {
+  filterButtons.forEach(btn =>
+    btn.addEventListener('click', handleFilterClick)
+  );
+
+  sortButtons.forEach(btn =>
+    btn.addEventListener('click', handleSortClick)
+  );
+};
+
+setupEventListeners();
+updateDisplay();

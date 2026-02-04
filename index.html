@@ -15,11 +15,16 @@
 
   <!-- Main Content -->
   <main>
-    <div id="recipe-container">
-      <!-- Recipe cards will be rendered here by JavaScript -->
-    </div>
-  </main>
+    <!-- Controls Section -->
+    <div class="controls">
+      <div class="filters">
+        <button data-filter="all" class="active">Show All</button>
+        <button data-filter="easy">Easy</button>
+        <button data-filter="medium">Medium</button>
+        <button data-filter="hard">Hard</button>
+        <button data-filter="quick">Quick Recipes</button>
+      </div>
 
-  <script src="app.js"></script>
-</body>
-</html>
+      <div class="sorts">
+        <button data-sort="none" class="active">Default Order</button>
+        <button data-sort="name">
