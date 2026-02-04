@@ -1,4 +1,6 @@
-/* Reset and Base Styles */
+/* =========================
+   Reset and Base Styles
+========================= */
 * {
   margin: 0;
   padding: 0;
@@ -12,13 +14,15 @@ body {
   line-height: 1.6;
 }
 
-/* Header */
+/* =========================
+   Header
+========================= */
 header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  color: white;
   text-align: center;
   padding: 2rem 1rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 header h1 {
@@ -31,14 +35,18 @@ header p {
   opacity: 0.9;
 }
 
-/* Main Container */
+/* =========================
+   Main Container
+========================= */
 main {
   max-width: 1200px;
   margin: 2rem auto;
   padding: 0 1rem;
 }
 
-/* Recipe Container - Flexbox Grid */
+/* =========================
+   Recipe Container
+========================= */
 #recipe-container {
   display: flex;
   flex-wrap: wrap;
@@ -46,11 +54,13 @@ main {
   justify-content: center;
 }
 
-/* Recipe Card */
+/* =========================
+   Recipe Card (Part 1)
+========================= */
 .recipe-card {
-  background: #fff;
+  background: white;
   border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
   width: 300px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -58,7 +68,7 @@ main {
 
 .recipe-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
 }
 
 .recipe-card h3 {
@@ -80,7 +90,9 @@ main {
   line-height: 1.5;
 }
 
-/* Difficulty Badges */
+/* =========================
+   Difficulty Badges
+========================= */
 .difficulty {
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
@@ -102,20 +114,113 @@ main {
   background-color: #f8d7da;
   color: #721c24;
 }
+
+/* =========================
+   Part 2: Filter & Sort
+========================= */
 .controls {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filters,
+.sorts {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .controls button {
-  padding: 8px 14px;
-  margin-right: 8px;
+  padding: 0.5rem 1rem;
   border: none;
+  border-radius: 20px;
+  background-color: #e0e0e0;
+  color: #333;
   cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.controls button:hover {
+  background-color: #d1d1d1;
+  transform: translateY(-2px);
 }
 
 .controls button.active {
-  background-color: #ff7a18;
+  background-color: #667eea;
   color: white;
+}
+
+/* =========================
+   Part 3: Toggle Buttons
+========================= */
+.toggle-btn {
+  margin-top: 0.75rem;
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 15px;
+  background-color: #667eea;
+  color: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-btn:hover {
+  background-color: #5563d6;
+}
+
+/* =========================
+   Expandable Sections
+========================= */
+.steps-container,
+.ingredients-container {
+  display: none;
+  margin-top: 1rem;
+}
+
+.steps-container.visible,
+.ingredients-container.visible {
+  display: block;
+}
+
+/* =========================
+   Ingredients List
+========================= */
+.ingredients-container ul {
+  padding-left: 1.2rem;
+}
+
+.ingredients-container li {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   Recursive Steps Styling
+========================= */
+.steps-list ol {
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.steps-list li {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.step-level-1 {
+  margin-left: 1rem;
+}
+
+.step-level-2 {
+  margin-left: 2rem;
+}
+
+.step-level-3 {
+  margin-left: 3rem;
 }

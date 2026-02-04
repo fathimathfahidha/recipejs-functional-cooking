@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RecipeJS - Your Functional Cooking Companion</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <!-- Header Section -->
   <header>
@@ -15,8 +17,10 @@
 
   <!-- Main Content -->
   <main>
-    <!-- Controls Section -->
+
+    <!-- Filter & Sort Controls (Part 2 ONLY) -->
     <div class="controls">
+
       <div class="filters">
         <button data-filter="all" class="active">Show All</button>
         <button data-filter="easy">Easy</button>
@@ -27,4 +31,20 @@
 
       <div class="sorts">
         <button data-sort="none" class="active">Default Order</button>
-        <button data-sort="name">
+        <button data-sort="name">Name (A–Z)</button>
+        <button data-sort="time">Time (Fastest First)</button>
+      </div>
+
+    </div>
+
+    <!-- Recipe Cards -->
+    <div id="recipe-container">
+      <!-- Recipe cards rendered by JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
